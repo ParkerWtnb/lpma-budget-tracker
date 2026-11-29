@@ -1,0 +1,9 @@
+# Excel & Access lock/temp files
+~$*.xlsm
+~$*.xlsx
+*.laccdb
+*.ldb
+
+# OS clutter
+Thumbs.db
+.DS_Store

@@ -1,0 +1,20 @@
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+  <ribbon>
+    <tabs>
+      <tab id="tabLPMABudget" label="LPMA Budget">
+        <group id="grpActions" label="Budget Actions">
+          <button id="btnLogTxn"
+                  label="Log Transaction"
+                  size="large"
+                  imageMso="DataFormExcel"
+                  onAction="OnLogTransaction" />
+          <button id="btnRefreshDash"
+                  label="Refresh Dashboard"
+                  size="large"
+                  imageMso="RefreshAll"
+                  onAction="OnRefreshDashboard" />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>
