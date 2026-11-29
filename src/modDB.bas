@@ -208,21 +208,26 @@ Public Function GetNetByStatus(ByVal termCode As String, ByVal statusText As Str
 
 CleanExit:
     On Error Resume Next
-    If Not rs Is Nothing Then
-        If rs.State = adStateOpen Then rs.Close
-        Set rs = Nothing
-    End If
+    If Not rs Is Nothing Then If rs.State = adStateOpen Then rs.Close
+    If Not conn Is Nothing Then If conn.State = adStateOpen Then conn.Close
+    Set rs = Nothing
     Set cmd = Nothing
-    If Not conn Is Nothing Then
-        If conn.State = adStateOpen Then conn.Close
-        Set conn = Nothing
-    End If
+    Set conn = Nothing
     Exit Function
 
 ErrHandler:
-    MsgBox "Could not calculate net cash: " & Err.Description, vbExclamation, "Database Error"
-    GetNetByStatus = 0
-    Resume CleanExit
+    Dim errNum As Long, errSrc As String, errDesc As String
+    errNum = Err.Number
+    errSrc = Err.Source
+    errDesc = Err.Description
+    On Error Resume Next
+    If Not rs Is Nothing Then If rs.State = adStateOpen Then rs.Close
+    If Not conn Is Nothing Then If conn.State = adStateOpen Then conn.Close
+    Set rs = Nothing
+    Set cmd = Nothing
+    Set conn = Nothing
+    On Error GoTo 0
+    Err.Raise errNum, errSrc, errDesc
 End Function
 
 Public Function GetActualExpense(ByVal termCode As String) As Currency
@@ -261,21 +266,26 @@ Public Function GetActualExpense(ByVal termCode As String) As Currency
 
 CleanExit:
     On Error Resume Next
-    If Not rs Is Nothing Then
-        If rs.State = adStateOpen Then rs.Close
-        Set rs = Nothing
-    End If
+    If Not rs Is Nothing Then If rs.State = adStateOpen Then rs.Close
+    If Not conn Is Nothing Then If conn.State = adStateOpen Then conn.Close
+    Set rs = Nothing
     Set cmd = Nothing
-    If Not conn Is Nothing Then
-        If conn.State = adStateOpen Then conn.Close
-        Set conn = Nothing
-    End If
+    Set conn = Nothing
     Exit Function
 
 ErrHandler:
-    MsgBox "Could not calculate actual cash: " & Err.Description, vbExclamation, "Database Error"
-    GetActualExpense = 0
-    Resume CleanExit
+    Dim errNum As Long, errSrc As String, errDesc As String
+    errNum = Err.Number
+    errSrc = Err.Source
+    errDesc = Err.Description
+    On Error Resume Next
+    If Not rs Is Nothing Then If rs.State = adStateOpen Then rs.Close
+    If Not conn Is Nothing Then If conn.State = adStateOpen Then conn.Close
+    Set rs = Nothing
+    Set cmd = Nothing
+    Set conn = Nothing
+    On Error GoTo 0
+    Err.Raise errNum, errSrc, errDesc
 End Function
 
 Public Sub ClearActiveTermTransactions()
